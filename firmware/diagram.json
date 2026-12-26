@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "author": "GreenPulse",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht", "top": -120, "left": -140, "attrs": { "temperature": "27", "humidity": "55" } },
+    { "type": "wokwi-potentiometer", "id": "soil", "top": 40, "left": -170, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr", "top": 170, "left": -200, "attrs": {} },
+    { "type": "wokwi-led", "id": "fan", "top": -40, "left": 190, "attrs": { "color": "cyan", "label": "Fan relay" } },
+    { "type": "wokwi-led", "id": "pump", "top": 60, "left": 190, "attrs": { "color": "blue", "label": "Pump relay" } }
+  ],
+  "connections": [
+    ["esp:TX0", "$serialMonitor:RX", "", []],
+    ["esp:RX0", "$serialMonitor:TX", "", []],
+    ["dht:VCC", "esp:3V3", "red", []],
+    ["dht:GND", "esp:GND.1", "black", []],
+    ["dht:SDA", "esp:D15", "green", []],
+    ["soil:VCC", "esp:3V3", "red", []],
+    ["soil:GND", "esp:GND.1", "black", []],
+    ["soil:SIG", "esp:D34", "orange", []],
+    ["ldr:VCC", "esp:3V3", "red", []],
+    ["ldr:GND", "esp:GND.1", "black", []],
+    ["ldr:AO", "esp:D35", "yellow", []],
+    ["fan:A", "esp:D26", "cyan", []],
+    ["fan:C", "esp:GND.2", "black", []],
+    ["pump:A", "esp:D27", "blue", []],
+    ["pump:C", "esp:GND.2", "black", []]
+  ]
+}

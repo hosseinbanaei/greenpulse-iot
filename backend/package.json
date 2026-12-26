@@ -1,0 +1,30 @@
+{
+  "name": "greenpulse-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=../.env src/server.mts",
+    "provision": "node --env-file-if-exists=../.env scripts/provision.mts",
+    "simulate": "node --env-file-if-exists=../.env scripts/simulator.mts",
+    "seed": "node --env-file-if-exists=../.env scripts/seed.mts",
+    "build:demo": "node demo/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-concurrency=1 'test/*.test.mts'"
+  },
+  "dependencies": {
+    "mqtt": "^5.18.1"
+  },
+  "devDependencies": {
+    "@noble/hashes": "^2.5.1",
+    "@types/node": "^26.6.12",
+    "@types/sql.js": "^1.16.1",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2",
+    "sql.js": "^1.17.0",
+    "typescript": "^7.1.2"
+  }
+}

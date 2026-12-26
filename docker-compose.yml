@@ -1,0 +1,32 @@
+name: greenpulse
+
+services:
+  broker:
+    image: eclipse-mosquitto:2
+    restart: unless-stopped
+    ports:
+      - "${MQTT_BIND:-127.0.0.1}:18830:1883"
+    volumes:
+      - ./broker:/mosquitto/config:ro
+
+  api:
+    profiles: [server]
+    build: ./backend
+    restart: unless-stopped
+    depends_on: [broker]
+    environment:
+      MQTT_URL: mqtt://broker:1883
+      MQTT_BACKEND_PASSWORD: ${MQTT_BACKEND_PASSWORD:?set in .env}
+      ALLOW_SIGNUP: ${ALLOW_SIGNUP:-false}
+      CORS_ORIGIN: ${CORS_ORIGIN:-}
+      HOST: 0.0.0.0
+      DB_PATH: /data/greenpulse.db
+      WEB_ROOT: /web
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - api-data:/data
+      - ./app/build/web:/web:ro
+
+volumes:
+  api-data:

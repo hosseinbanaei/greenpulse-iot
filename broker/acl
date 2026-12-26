@@ -1,0 +1,12 @@
+# The backend sees every device.
+user backend
+topic readwrite gp/v1/#
+
+# A device is confined to its own topics; its username is its device id.
+pattern write gp/v1/%u/status
+pattern write gp/v1/%u/telemetry
+pattern write gp/v1/%u/state
+pattern write gp/v1/%u/ack
+pattern read gp/v1/%u/cmd
+pattern read gp/v1/%u/config
+pattern read gp/v1/%u/sim
